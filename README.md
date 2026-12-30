@@ -14,7 +14,7 @@ recompiled.
 Both methods can stop a process after an overflow. Neither prevents the
 write that caused it.
 
-![BOWall showing the DLLs found in the Windows NT system directory and the functions exported by KERNEL32.DLL](docs/scrshot1.gif)
+![BOWall showing the DLLs found in the Windows NT system directory and the functions exported by KERNEL32.DLL](images/scrshot1.gif)
 
 ## How BOWall patches a DLL
 
@@ -75,7 +75,7 @@ the address of `buf` into `EAX` with a single instruction.
 lea eax, [ebp - 30]
 ```
 
-![A 30-byte local buffer followed at higher addresses by the saved frame pointer and the return address](docs/monitoring1.gif)
+![A 30-byte local buffer followed at higher addresses by the saved frame pointer and the return address](images/monitoring1.gif)
 
 The stack grows toward lower addresses, but `gets` writes successive bytes
 of the string toward higher addresses. In this layout, a long string first
@@ -97,7 +97,7 @@ A function can pass its local buffer to another function, which in turn
 calls `gets`. In that case, checking the most recent stack frame would
 miss the damage. The buffer belongs to an earlier frame.
 
-![Two stack frames with the current frame pointing back to the earlier frame that contains the buffer](docs/monitoring2.gif)
+![Two stack frames with the current frame pointing back to the earlier frame that contains the buffer](images/monitoring2.gif)
 
 In the diagram, the current `EBP` is below the address of the buffer.
 The value stored at `[EBP]` points to the previous frame. BOWall follows
@@ -150,7 +150,7 @@ On 32-bit Windows NT 4.0, applications run in user mode (ring 3). The
 kernel and device drivers run in kernel mode (ring 0). Applications
 request operating system services to perform privileged operations.
 
-![Windows NT 4.0 system service calls from an application through the Win32 subsystem and NTDLL.DLL to the kernel](docs/avoidcalls1.gif)
+![Windows NT 4.0 system service calls from an application through the Win32 subsystem and NTDLL.DLL to the kernel](images/avoidcalls1.gif)
 
 A typical Win32 call goes through `KERNEL32.DLL` or another Win32 library
 to `NTDLL.DLL`. An application can also call `NTDLL.DLL` directly.
@@ -251,7 +251,7 @@ stack frame.
 Once the string overwrote the saved frame pointer, Windows NT displayed
 this dialog.
 
-![Windows NT reporting a privileged instruction exception in botest.exe](docs/scrshot2.gif)
+![Windows NT reporting a privileged instruction exception in botest.exe](images/scrshot2.gif)
 
 The exception was intentional. Both checks use the privileged x86
 instruction `HLT` to stop the process. Executing it in user mode raises
