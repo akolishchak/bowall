@@ -1,0 +1,18 @@
+
+BOWall 1.2 Source Code License Agreement
+
+READ BEFORE USING
+
+
+LICENSE
+
+This source code is owned by BOWall author. You can use any
+part of this code in your products for any purposes except 
+buffer overflow protection. 
+
+
+if you wish use it for some purposes that isn't provided by 
+this license contact at author by him e-mail: 
+
+BOWall web site: http://developer.nizhny.ru/bo/eng/bowall
+
